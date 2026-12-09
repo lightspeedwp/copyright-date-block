@@ -26,7 +26,6 @@ build/
 coverage/
 playwright-report/
 test-results/
-tests/
 
 # Node modules
 node_modules/

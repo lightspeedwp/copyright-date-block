@@ -2,18 +2,18 @@
  * Jest configuration for Copyright Date Block plugin
  */
 
-const defaultConfig = require('@wordpress/scripts/config/jest-unit.config.js');
+const defaultConfig = require('@wordpress/jest-preset-default');
 
 module.exports = {
 	...defaultConfig,
-	
+
 	// Test directories and patterns
 	testMatch: [
-		'<rootDir>/tests/unit/**/*.test.{js,jsx,ts,tsx}',
+		'<rootDir>/tests/**/*.test.{js,jsx,ts,tsx}',
 		'<rootDir>/src/**/__tests__/**/*.{js,jsx,ts,tsx}',
 		'<rootDir>/src/**/*.test.{js,jsx,ts,tsx}',
 	],
-	
+
 	// Coverage settings
 	collectCoverage: true,
 	collectCoverageFrom: [
@@ -24,16 +24,10 @@ module.exports = {
 		'!build/**',
 		'!node_modules/**',
 	],
-	
+
 	coverageDirectory: 'coverage',
-	coverageReporters: [
-		'text',
-		'text-summary', 
-		'html',
-		'lcov',
-		'json',
-	],
-	
+	coverageReporters: ['text', 'text-summary', 'html', 'lcov', 'json'],
+
 	// Coverage thresholds - relaxed for initial setup
 	coverageThreshold: {
 		global: {
@@ -43,20 +37,21 @@ module.exports = {
 			statements: 50,
 		},
 	},
-	
+
 	// Test environment
 	testEnvironment: 'jsdom',
-	
+
 	// Setup files
 	setupFilesAfterEnv: [
+		...defaultConfig.setupFilesAfterEnv,
 		'<rootDir>/tests/setup-tests.js',
 	],
-	
+
 	// Module name mapping
 	moduleNameMapper: {
 		'^@/(.*)$': '<rootDir>/src/$1',
 	},
-	
+
 	// Ignore patterns
 	testPathIgnorePatterns: [
 		'/node_modules/',
@@ -65,9 +60,7 @@ module.exports = {
 		'/coverage/',
 		'/playwright-reports/',
 	],
-	
+
 	// Transform configuration
-	transformIgnorePatterns: [
-		'node_modules/(?!(.*\\.mjs$|@wordpress))',
-	],
+	transformIgnorePatterns: ['node_modules/(?!(.*\\.mjs$|@wordpress))'],
 };
