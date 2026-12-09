@@ -32,9 +32,12 @@ jobs:
       - name: Build plugin
         run: npm run build
 
-      - name: Generate plugin zip
-        uses: 10up/action-wordpress-plugin-build-zip@stable
-        env:
-          SLUG: copyright-date-block
+      - name: Build plugin zip
+        run: npm run plugin-zip
+
+      - name: Upload plugin zip
+        uses: actions/upload-artifact@v7
         with:
+          name: copyright-date-block
+          path: copyright-date-block.zip
           retention-days: 1

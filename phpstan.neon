@@ -3,10 +3,6 @@ parameters:
 	paths:
 		- copyright-date-block.php
 		- src/
-	excludePaths:
-		- build/
-		- node_modules/
-		- vendor/
 	parallel:
 		jobSize: 20
 		maximumNumberOfProcesses: 10
