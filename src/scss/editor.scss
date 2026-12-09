@@ -9,7 +9,9 @@ $block-title-color: #222;
 
 .copyright-date-block-editor {
 	background: $block-bg;
-	border: 1px solid $block-border;
+	border-width: 1px;
+	border-style: solid;
+	border-color: $block-border;
 	border-radius: $block-radius;
 	padding: $block-padding;
 	color: $block-title-color;
@@ -17,7 +19,7 @@ $block-title-color: #222;
 	box-sizing: border-box;
 }
 
-.copyright-date-block-editor__label {
+.copyright-date-block-editor-label {
 	font-weight: 600;
 	margin-bottom: 8px;
 	display: block;

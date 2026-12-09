@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Copyright Date Block
  * Description:       Display your site&#39;s copyright date.
- * Version:           0.1.0
+ * Version:           0.1.1
  * Requires at least: 6.7
  * Requires PHP:      7.4
  * Author:            The WordPress Contributors
@@ -24,7 +24,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * @see https://developer.wordpress.org/reference/functions/register_block_type/
  */
-function create_block_copyright_date_block_init() {
+function create_block_copyright_date_block_init(): void {
 	register_block_type( __DIR__ . '/build' );
 }
 add_action( 'init', 'create_block_copyright_date_block_init' );

@@ -19,15 +19,15 @@ export function getCurrentYear() {
  *
  * @return {string} The formatted copyright date range.
  */
-export function formatCopyrightRange( startYear, endYear = null ) {
+export function formatCopyrightRange(startYear, endYear = null) {
 	const currentYear =
 		endYear !== null && endYear !== undefined ? endYear : getCurrentYear();
 
-	if ( ! startYear || startYear === currentYear ) {
+	if (!startYear || startYear === currentYear) {
 		return currentYear;
 	}
 
-	return `${ startYear }–${ currentYear }`;
+	return `${startYear}–${currentYear}`;
 }
 
 /**
@@ -37,12 +37,12 @@ export function formatCopyrightRange( startYear, endYear = null ) {
  *
  * @return {boolean} Whether the year is valid.
  */
-export function isValidYear( year ) {
-	const numericYear = parseInt( year, 10 );
+export function isValidYear(year) {
+	const numericYear = parseInt(year, 10);
 	const currentYear = new Date().getFullYear();
 
 	return (
-		! isNaN( numericYear ) &&
+		!isNaN(numericYear) &&
 		numericYear >= 1900 &&
 		numericYear <= currentYear + 10
 	);

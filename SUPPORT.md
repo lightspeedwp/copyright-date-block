@@ -1,4 +1,4 @@
-## Support
+# Support
 
 **Last Updated:** 2025-10-13 - **Version:** v1.0
 

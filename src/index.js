@@ -1,6 +1,6 @@
 /**
  * Entry point for the Copyright Date Block plugin
- * 
+ *
  * This file registers all blocks and initializes the plugin's frontend functionality.
  */
 
