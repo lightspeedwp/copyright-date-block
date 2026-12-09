@@ -6,42 +6,40 @@ on:
   pull_request:
     branches: [ develop, main ]
 
+permissions:
+  contents: read
+
 jobs:
-  js-ts:
-    name: ESLint & Prettier
+  js-css:
+    name: ESLint & Stylelint
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v6
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: 20
-      - run: npm ci || npm i --no-audit --no-fund
-      - run: npx eslint . || true
-      - run: npx prettier -c "**/*" || true
+          node-version: '26'
+          cache: 'npm'
+      - run: npm ci
+      - run: npm run lint:js
+      - run: npm run lint:css
 
-  css:
-    name: Stylelint
+  markdown:
+    name: Markdownlint
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v6
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: 20
-      - run: npm ci || npm i --no-audit --no-fund
-      - run: npx stylelint "**/*.{css,scss}" || true
+          node-version: '26'
+          cache: 'npm'
+      - run: npm ci
+      - run: npm run lint:md
 
-  markdown-json-yaml-shell:
-    name: MD / Spectral / ShellCheck
+  shellcheck:
+    name: ShellCheck
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v6
+      - uses: actions/checkout@v7
+      - uses: ludeeus/action-shellcheck@2.0.0
         with:
-          node-version: 20
-      - run: npm i -g markdownlint-cli @stoplight/spectral-cli shellcheck || true
-      - run: markdownlint "**/*.md" || true
-      - run: spectral lint "**/*.{json,yaml,yml}" -r .spectral.yaml || true
-      - name: ShellCheck
-        run: |
-          shopt -s globstar || true
-          shellcheck **/*.sh || true
+          scandir: ./bin

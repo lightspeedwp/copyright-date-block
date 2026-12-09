@@ -14,7 +14,7 @@
 		"lint:php": "composer run-script phpcs",
 		"lint:fix": "npm run lint:js -- --fix && npm run lint:css -- --fix && npm run lint:php:fix",
 		"lint:php:fix": "composer run-script phpcbf",
-		"lint:md": "markdownlint-cli \"**/*.md\" --ignore node_modules --ignore vendor",
+		"lint:md": "markdownlint \"**/*.md\" --ignore node_modules --ignore vendor",
 		"packages-update": "wp-scripts packages-update",
 		"plugin-zip": "wp-scripts plugin-zip",
 		"prepare": "husky",

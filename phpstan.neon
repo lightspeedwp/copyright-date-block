@@ -7,11 +7,6 @@ parameters:
 		- build/
 		- node_modules/
 		- vendor/
-		- tests/
-	bootstrapFiles:
-		- ./tests/bootstrap.php
-	includes:
-		- vendor/phpstan/wordpress/extension.neon
 	parallel:
 		jobSize: 20
 		maximumNumberOfProcesses: 10

@@ -2,20 +2,27 @@ name: Release Pull Request Automation
 
 on:
   create:
+
+permissions:
+  contents: read
+  pull-requests: write
+
 jobs:
   release-pull-request-automation:
     if: ${{ github.event.ref_type == 'branch' && contains( github.ref, 'release/' ) }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
+
       - name: Generate title
+        id: title
         run: |
           BRANCH=${GITHUB_REF##*/}
-          echo $BRANCH
+          echo "$BRANCH"
           VERSION=${BRANCH#'release/'}
-          echo "result=Release: ${VERSION}" >> "${GITHUB_OUTPUT}"
-        id: title
+          echo "result=Release: ${VERSION}" >> "$GITHUB_OUTPUT"
+
       - name: Create Pull Request
         run: gh pr create --title "${{ steps.title.outputs.result }}" --body-file ./.github/release-pull-request-template.md
         env:

@@ -110,7 +110,7 @@ npm run plugin-zip   # Create installable ZIP
 ### Available Scripts
 
 | Script | Description |
-|--------|-------------|
+| ------ | ----------- |
 | `npm run start` | Start development server with hot reload |
 | `npm run build` | Build production assets |
 | `npm test` | Run all tests (unit, E2E, PHP) |
@@ -261,7 +261,7 @@ copyright-date-block/
 
 - **JavaScript**: Follow WordPress JavaScript coding standards (ESLint)
 - **PHP**: Follow WordPress PHP coding standards (PHPCS)
-- **CSS**: Follow WordPress CSS coding standards 
+- **CSS**: Follow WordPress CSS coding standards
 - Write tests for new utility functions
 - Update documentation for new features
 - Ensure all CI checks pass

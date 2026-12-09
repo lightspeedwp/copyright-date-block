@@ -14,16 +14,23 @@
 // Get the current year.
 $copyright_date_current_year = gmdate( 'Y' );
 
-// Determine which content to display.
-if ( isset( $attributes['fallbackCurrentYear'] ) && $attributes['fallbackCurrentYear'] === $copyright_date_current_year ) {
+$copyright_date_block_attributes = isset( $attributes ) && is_array( $attributes ) ? $attributes : array();
 
-	// The current year is the same as the fallback, so use the block content saved in the database (by the save.js function).
-	$copyright_date_block_content = $content;
-} else {
+$copyright_date_fallback_year      = isset( $copyright_date_block_attributes['fallbackCurrentYear'] ) && is_string( $copyright_date_block_attributes['fallbackCurrentYear'] )
+	? $copyright_date_block_attributes['fallbackCurrentYear']
+	: '';
+$copyright_date_starting_year      = isset( $copyright_date_block_attributes['startingYear'] ) && is_string( $copyright_date_block_attributes['startingYear'] )
+	? $copyright_date_block_attributes['startingYear']
+	: '';
+$copyright_date_show_starting_year = isset( $copyright_date_block_attributes['showStartingYear'] ) && true === $copyright_date_block_attributes['showStartingYear'];
 
-	// The current year is different from the fallback, so render the updated block content.
-	if ( ! empty( $attributes['startingYear'] ) && ! empty( $attributes['showStartingYear'] ) ) {
-		$copyright_date_display_date = $attributes['startingYear'] . '–' . $copyright_date_current_year;
+// The current year is the same as the fallback, so use the block content saved in the database (by the save.js function).
+$copyright_date_block_content = isset( $content ) && is_string( $content ) ? $content : '';
+
+// The current year is different from the fallback, so render the updated block content.
+if ( $copyright_date_fallback_year !== $copyright_date_current_year ) {
+	if ( '' !== $copyright_date_starting_year && $copyright_date_show_starting_year ) {
+		$copyright_date_display_date = $copyright_date_starting_year . '–' . $copyright_date_current_year;
 	} else {
 		$copyright_date_display_date = $copyright_date_current_year;
 	}

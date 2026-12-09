@@ -27,7 +27,7 @@ The Copyright Date Block provides a dynamic way to display copyright dates in yo
 
 By default, the block displays:
 
-```
+```text
 © 2025
 ```
 

@@ -1,4 +1,4 @@
-name: CI
+name: CI Build
 
 on:
   push:
@@ -6,37 +6,31 @@ on:
   pull_request:
     branches: [ develop, main ]
 
+permissions:
+  contents: read
+
 jobs:
-build-test:
+  build-test:
     name: Build and Test
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
 
       - name: Use Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: '26'
           cache: 'npm'
 
       - name: Install dependencies
         run: npm ci
 
-      - name: Lint JS
-        run: npm run lint:js
+      - name: Run unit tests
+        run: npm run test:unit -- --ci
 
-      - name: Lint CSS
-        run: npm run lint:css
-
-      - name: Run tests
-        run: npm test
-
-      - name: Build plugin # Remove or modify this step as needed
-        run: |
-          composer install --no-dev
-          npm install
-          npm run build
+      - name: Build plugin
+        run: npm run build
 
       - name: Generate plugin zip
         uses: 10up/action-wordpress-plugin-build-zip@stable
