@@ -5,6 +5,19 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.2] - 2026-12-16
+
+### Changed
+
+- Updated the npm lockfile (`npm audit fix`): `@php-wasm/*` 3.1.68 to 3.1.71,
+  which clears the high-severity `ws` advisories.
+- Downgraded the cssnano chain to the last non-vulnerable releases
+  (build-time only; `npm run build` passes).
+- Pinned every GitHub Actions workflow step to a full commit SHA with a
+  version comment, so a moved tag cannot change what CI runs.
+- Allowed repeated headings under different parents in markdownlint
+  (MD024 `siblings_only`) so Keep-a-Changelog sections lint cleanly.
+
 ## [0.1.1] - 2026-12-09
 
 ### Changed
