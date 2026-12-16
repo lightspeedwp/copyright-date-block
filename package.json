@@ -39,7 +39,7 @@
 	"devDependencies": {
 		"@babel/core": "^7.23.0",
 		"@babel/preset-env": "^7.23.0",
-		"@babel/preset-react": "^7.23.0",
+		"@babel/preset-react": "^8.1.5",
 		"@babel/preset-typescript": "^7.23.0",
 		"@playwright/test": "^1.65.2",
 		"@testing-library/jest-dom": "^8.0.0",
