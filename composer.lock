@@ -199,16 +199,16 @@
         },
         {
             "name": "johnbillion/wp-compat",
-            "version": "3.0.1",
+            "version": "3.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/johnbillion/wp-compat.git",
-                "reference": "5bc1ad5c9c953f89271de607c7e3a8de8589371c"
+                "reference": "790bcba819fde3f8e11eec1e6f269e5d0e785d44"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/johnbillion/wp-compat/zipball/5bc1ad5c9c953f89271de607c7e3a8de8589371c",
-                "reference": "5bc1ad5c9c953f89271de607c7e3a8de8589371c",
+                "url": "https://api.github.com/repos/johnbillion/wp-compat/zipball/790bcba819fde3f8e11eec1e6f269e5d0e785d44",
+                "reference": "790bcba819fde3f8e11eec1e6f269e5d0e785d44",
                 "shasum": ""
             },
             "require": {
@@ -270,7 +270,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-10-21T20:54:48+00:00"
+            "time": "2026-12-08T16:03:46+00:00"
         },
         {
             "name": "php-stubs/wordpress-stubs",
